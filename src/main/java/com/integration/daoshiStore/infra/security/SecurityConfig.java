@@ -99,6 +99,7 @@ public class SecurityConfig {
                         // ROTAS PÚBLICAS QUE DEVEM SER ACESSADAS SEM LOGIN
                         .requestMatchers(HttpMethod.GET, "/categorias/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/produtos/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/produtos/*/preco-variavel").permitAll()
 
                         .anyRequest().authenticated()
                 )

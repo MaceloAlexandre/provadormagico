@@ -8,24 +8,22 @@ import java.math.BigDecimal;
 import java.util.List;
 
 public record ProductRequest(
-        @NotBlank String name,
-        @NotBlank String imageUrl,
-        @NotNull BigDecimal price,
-        Integer stock,
-        boolean precoVariavel,
-        BigDecimal valorUnitario,
+        String name,
         String descricao,
-        List<String> categorias // se estiver usando categoria por nome
+        String imageUrl,
+        Integer stock,
+        List<String> categorias,
+        BigDecimal precoAte10k,
+        BigDecimal precoAte20k,
+        BigDecimal precoAte30k
 ) {
     public ProductEntity toEntity() {
         ProductEntity entity = new ProductEntity();
         entity.setName(name);
-        entity.setImageUrl(imageUrl);
-        entity.setPrice(price);
-        entity.setStock(stock);
-        entity.setPrecoVariavel(precoVariavel);
-        entity.setValorUnitario(valorUnitario);
         entity.setDescricao(descricao);
+        entity.setImageUrl(imageUrl);
+        entity.setStock(stock);
         return entity;
     }
 }
+

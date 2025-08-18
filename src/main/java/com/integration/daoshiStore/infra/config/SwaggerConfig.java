@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 @OpenAPIDefinition(
         info = @Info(
-                title = "Control Id Integration",
+                title = "Daoshi Store",
                 version = "1.0.0"
         ),
         security = @SecurityRequirement(name = "bearerAuth")

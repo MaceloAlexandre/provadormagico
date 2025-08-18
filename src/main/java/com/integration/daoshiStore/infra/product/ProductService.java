@@ -4,6 +4,7 @@ import com.integration.daoshiStore.core.product.ProductEntity;
 import com.integration.daoshiStore.core.product.ProductGateway;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -40,5 +41,9 @@ public class ProductService {
 
     public List<ProductEntity> findAllByIdIn(List<Long> ids) {
         return productGateway.findAllByIdIn(ids);
+    }
+
+    public BigDecimal calcularPrecoPorQuantidade(Long id, Integer quantidade){
+        return productGateway.calcularPrecoPorQuantidade(id, quantidade);
     }
 }

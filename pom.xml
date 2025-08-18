@@ -11,7 +11,7 @@
 	<groupId>com.integration</groupId>
 	<artifactId>daoshi-store</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>controlid</name>
+	<name>daoshi-store</name>
 	<description>this project is an API to communicate with the control id API for a management of students register and block by employers of a college</description>
 	<url/>
 	<licenses>

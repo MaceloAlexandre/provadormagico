@@ -1,5 +1,6 @@
 package com.integration.daoshiStore.core.product;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -10,5 +11,7 @@ public interface ProductGateway {
     List<ProductEntity> findAll();
     List<ProductEntity> findAllByIdIn(List<Long> ids);
     void deleteById(Long id);
+    BigDecimal calcularPrecoPorQuantidade(Long id, Integer quantidade);
+
 
 }

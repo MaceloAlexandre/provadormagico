@@ -3,12 +3,10 @@ package com.integration.daoshiStore.core.product;
 import com.integration.daoshiStore.core.categorias.CategoriasEntity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
 @Entity
 @Table(name = "produtos")
@@ -18,8 +16,22 @@ public class ProductEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Nome é obrigatório")
+    @Column(nullable = false)
+    private String name;
+
     @Column(name = "descricao")
     private String descricao;
+
+    @NotBlank(message = "Imagem URL é obrigatória")
+    @Column(name = "image_url", nullable = false)
+    private String imageUrl;
+
+    @Column(name = "stock")
+    private Integer stock;
+
+    @Column(name = "created_at", nullable = false)
+    private LocalDateTime createdAt = LocalDateTime.now();
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
@@ -29,79 +41,31 @@ public class ProductEntity {
     )
     private Set<CategoriasEntity> categories = new HashSet<>();
 
-    @Column(name = "created_at", nullable = false)
-    private LocalDateTime createdAt = LocalDateTime.now();
-
-    @Column(name = "stock")
-    private Integer stock;
-
-    @NotBlank(message = "Imagem URL é obrigatória")
-    @Column(name = "image_url", nullable = false)
-    private String imageUrl;
-
-    @NotBlank(message = "Nome é obrigatório")
-    @Column(nullable = false)
-    private String name;
-
-    @Column(name = "preco_variavel", nullable = false)
-    private boolean precoVariavel = false;
-
-    @Column(precision = 10, scale = 4, name = "valor_unitario")
-    private BigDecimal valorUnitario;
-
-    @Column(precision = 10, scale = 4, name = "price")
-    private BigDecimal price;
+    @OneToMany(mappedBy = "produto", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<FaixaPreco> faixasPreco = new ArrayList<>();
 
     // Construtores
     public ProductEntity() {}
 
-    public ProductEntity(String name, BigDecimal price, String imageUrl) {
+    public ProductEntity(String name, String imageUrl) {
         this.name = name;
-        this.price = price;
         this.imageUrl = imageUrl;
         this.createdAt = LocalDateTime.now();
     }
 
-    // Getters e Setters
+    public void adicionarFaixasPadrao(BigDecimal preco10k, BigDecimal preco20k, BigDecimal preco30k) {
+        FaixaPreco faixa1 = new FaixaPreco(this, 1, preco10k);       // de 1 até 10.000
+        FaixaPreco faixa2 = new FaixaPreco(this, 10001, preco20k);   // de 10.001 até 20.000
+        FaixaPreco faixa3 = new FaixaPreco(this, 20001, preco30k);   // acima de 20.001
 
+        faixasPreco.add(faixa1);
+        faixasPreco.add(faixa2);
+        faixasPreco.add(faixa3);
+    }
+
+    // Getters e Setters
     public Long getId() {
         return id;
-    }
-
-    public String getDescricao() {
-        return descricao;
-    }
-
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
-    }
-
-    public Set<CategoriasEntity> getCategories() {
-        return categories;
-    }
-
-    public void setCategories(Set<CategoriasEntity> categories) {
-        this.categories = categories;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public Integer getStock() {
-        return stock;
-    }
-
-    public void setStock(Integer stock) {
-        this.stock = stock;
-    }
-
-    public String getImageUrl() {
-        return imageUrl;
-    }
-
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
     }
 
     public String getName() {
@@ -112,27 +76,61 @@ public class ProductEntity {
         this.name = name;
     }
 
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    public Integer getStock() {
+        return stock;
+    }
+
+    public void setStock(Integer stock) {
+        this.stock = stock;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public Set<CategoriasEntity> getCategories() {
+        return categories;
+    }
+
+    public void setCategories(Set<CategoriasEntity> categories) {
+        this.categories = categories;
+    }
+
+    public List<FaixaPreco> getFaixasPreco() {
+        return faixasPreco;
+    }
+
+    public void setFaixasPreco(List<FaixaPreco> faixasPreco) {
+        this.faixasPreco = faixasPreco;
+    }
+
+    // Lógica para saber se tem preço variável
     public boolean isPrecoVariavel() {
-        return precoVariavel;
+        return faixasPreco.size() > 1;
     }
 
-    public void setPrecoVariavel(boolean precoVariavel) {
-        this.precoVariavel = precoVariavel;
+    // Busca o valor unitário correto com base na quantidade
+    public Optional<FaixaPreco> getFaixaParaQuantidade(int quantidade) {
+        return faixasPreco.stream()
+                .filter(f -> quantidade >= f.getQuantidadeMinima())
+                .max(Comparator.comparingInt(FaixaPreco::getQuantidadeMinima));
     }
 
-    public BigDecimal getValorUnitario() {
-        return valorUnitario;
-    }
 
-    public void setValorUnitario(BigDecimal valorUnitario) {
-        this.valorUnitario = valorUnitario;
-    }
-
-    public BigDecimal getPrice() {
-        return price;
-    }
-
-    public void setPrice(BigDecimal price) {
-        this.price = price;
-    }
 }
