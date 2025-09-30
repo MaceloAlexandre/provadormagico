@@ -2,6 +2,7 @@ package com.integration.votaqui.core.user;
 
 import jakarta.persistence.*;
 import org.apache.catalina.User;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 @Entity
 @Table(name = "users")
@@ -20,6 +21,9 @@ public class UserEntity {
     @Column(nullable = false, unique = true)
     private String email;
 
+    @Column(nullable = false, unique = true)
+    private String cpf;
+
     @Column(nullable = false)
     private String password;
 
@@ -31,13 +35,30 @@ public class UserEntity {
         this.typeUser = UserType.USER;
     }
 
-    public UserEntity(Long id, String name, String username, String email, String password) {
+    public UserEntity(Long id, String name, String username, String email, String password, String cpf) {
         this.id = id;
         this.name = name;
         this.username = username;
         this.email = email;
+        this.cpf = cpf;
         this.password = password;
         this.typeUser = UserType.USER;
+    }
+
+    public void setCpf(String cpf) {
+        if (!CpfValidator.isValidCPF(cpf)) {
+            throw new IllegalArgumentException("CPF inválido!");
+        }
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+        this.cpf = encoder.encode(cpf);
+    }
+
+    public boolean isCpfMatching(String rawCpf) {
+        if (!CpfValidator.isValidCPF(rawCpf)) {
+            return false; // já barra de cara
+        }
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+        return encoder.matches(rawCpf, this.cpf);
     }
 
     public Long getId() {
@@ -86,5 +107,9 @@ public class UserEntity {
 
     public void setTypeUser(UserType typeUser) {
         this.typeUser = typeUser;
+    }
+
+    public String getCpf(){
+        return this.cpf;
     }
 }

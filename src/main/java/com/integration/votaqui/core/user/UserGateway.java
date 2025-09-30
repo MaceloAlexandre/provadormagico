@@ -15,4 +15,5 @@ public interface UserGateway {
     void deleteUser(Long id);
     boolean existsByEmail(String email);
     boolean existsByUsername(String username);
+    boolean existsByCpf(String cpf);
 }

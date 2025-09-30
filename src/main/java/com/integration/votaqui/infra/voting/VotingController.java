@@ -82,10 +82,17 @@ public class VotingController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @Operation(summary = "Listar todas as votações")
+    @Operation(summary = "Listar todas as votações ou buscar por nome")
     @GetMapping
-    public ResponseEntity<List<VotingResponse>> listAll() {
-        List<VotingEntity> votings = votingService.findAll();
+    public ResponseEntity<List<VotingResponse>> listAll(@RequestParam(required = false) String search) {
+        List<VotingEntity> votings;
+
+        if (search != null && !search.isBlank()) {
+            votings = votingService.findByNameContainingIgnoreCase(search);
+        } else {
+            votings = votingService.findAll();
+        }
+
         List<VotingResponse> response = votings.stream()
                 .map(VotingResponse::new)
                 .collect(Collectors.toList());

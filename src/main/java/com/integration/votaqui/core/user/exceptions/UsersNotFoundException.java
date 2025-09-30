@@ -1,8 +1,8 @@
 package com.integration.votaqui.core.user.exceptions;
 
-import com.integration.votaqui.core.exceptions.ControlidException;
+import com.integration.votaqui.core.exceptions.VotaAquiException;
 
-public class UsersNotFoundException extends ControlidException {
+public class UsersNotFoundException extends VotaAquiException {
     public UsersNotFoundException() {
         super("no users found");
     }

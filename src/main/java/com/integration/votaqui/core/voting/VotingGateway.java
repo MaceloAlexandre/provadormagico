@@ -25,4 +25,6 @@ public interface VotingGateway {
 
     // Incrementa um voto em uma opção específica
     Optional<VotingOptionEntity> voteOption(Long votingId, Long optionId);
+
+    List<VotingEntity> findByNameContainingIgnoreCase(String name);
 }

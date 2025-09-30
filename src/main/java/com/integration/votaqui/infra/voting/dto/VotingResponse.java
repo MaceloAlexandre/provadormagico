@@ -2,7 +2,6 @@ package com.integration.votaqui.infra.voting.dto;
 
 import com.integration.votaqui.core.categories.CategorieEntity;
 import com.integration.votaqui.core.voting.VotingEntity;
-import com.integration.votaqui.core.voting.VotingOptionEntity;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -30,7 +29,7 @@ public record VotingResponse(
                         .map(CategorieEntity::getName)
                         .collect(Collectors.toList()),
                 entity.getOptions().stream()
-                        .map(option -> new OptionResponse(option.getName(), option.getImageUrl()))
+                        .map(OptionResponse::new) // usa o construtor que inclui votes
                         .collect(Collectors.toList()),
                 entity.getCreatedAt(),
                 entity.getDeadline(),

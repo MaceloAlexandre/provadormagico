@@ -79,4 +79,9 @@ public class VotingGatewayImpl implements VotingGateway {
         optionOpt.ifPresent(o -> repository.save(voting)); // salva alteração
         return optionOpt;
     }
+
+    public List<VotingEntity> findByNameContainingIgnoreCase(String name) {
+        return repository.findByNameContainingIgnoreCase(name);
+    }
+
 }

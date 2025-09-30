@@ -6,6 +6,8 @@ import com.integration.votaqui.infra.user.dto.request.RegisterUserRequest;
 import com.integration.votaqui.infra.user.dto.request.UpdateUserRequest;
 import com.integration.votaqui.infra.user.dto.response.LoginResponse;
 import com.integration.votaqui.infra.user.dto.response.UserResponse;
+import com.integration.votaqui.core.user.CpfValidator;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -51,8 +53,21 @@ public class UserController {
         logger.info("Tentativa de registro - Email: {}, Nome: {}, Username: {}",
                 request.email(), request.name(), request.username());
 
-        UserEntity user = new UserEntity(null, request.name(), request.username(),
-                request.email(), request.password());
+        // ✅ validar CPF antes de criar a entidade
+        if (!CpfValidator.isValidCPF(request.cpf())) {
+            logger.warn("Tentativa de registro com CPF inválido: {}", request.cpf());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+
+        UserEntity user = new UserEntity(
+                null,
+                request.name(),
+                request.username(),
+                request.email(),
+                request.password(),
+                request.cpf() // vai ser convertido para hash no setCpf
+        );
+
         service.register(user);
 
         logger.info("Registro do usuário {} realizado com sucesso", request.username());

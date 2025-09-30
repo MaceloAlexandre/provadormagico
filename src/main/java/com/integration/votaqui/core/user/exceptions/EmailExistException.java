@@ -1,8 +1,8 @@
 package com.integration.votaqui.core.user.exceptions;
 
-import com.integration.votaqui.core.exceptions.ControlidException;
+import com.integration.votaqui.core.exceptions.VotaAquiException;
 
-public class EmailExistException extends ControlidException {
+public class EmailExistException extends VotaAquiException {
     public EmailExistException() {
         super("Email already register");
     }

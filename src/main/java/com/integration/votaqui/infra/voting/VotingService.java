@@ -46,4 +46,8 @@ public class VotingService {
     public Optional<VotingOptionEntity> voteOption(Long votingId, Long optionId) {
         return votingGateway.voteOption(votingId, optionId);
     }
+
+    public List<VotingEntity> findByNameContainingIgnoreCase(String name) {
+        return votingGateway.findByNameContainingIgnoreCase(name);
+    }
 }

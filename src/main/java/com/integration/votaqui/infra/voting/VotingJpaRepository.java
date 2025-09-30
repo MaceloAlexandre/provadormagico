@@ -8,6 +8,6 @@ import java.util.List;
 
 @Repository
 public interface VotingJpaRepository extends JpaRepository<VotingEntity, Long> {
-
+    List<VotingEntity> findByNameContainingIgnoreCase(String name);
     List<VotingEntity> findAllByIdIn(List<Long> ids);
 }
