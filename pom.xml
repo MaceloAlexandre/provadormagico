@@ -9,11 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.integration</groupId>
-	<artifactId>votaqui</artifactId>
+	<artifactId>provadormagico</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>votaqui</name>
-	<description>this project is designed to allow users to create they own votations or vote in others
-	exixsting</description>
+	<name>provadormagico</name>
+	<description>provador mágico</description>
 	<url/>
 	<licenses>
 		<license/>
